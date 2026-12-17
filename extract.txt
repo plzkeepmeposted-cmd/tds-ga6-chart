@@ -6,12 +6,13 @@ Assignment ID: 4d11e9037944cbca89b21d93
 3. For each click, confirm the #tooltip text contains the selected date code and USD. Read the exact digits from the displayed #tooltip img raster image (96 x 33 pixels), not from the bar height or axis ticks. Transcribe the integer without commas.
 4. Select Week 2 using #range. Repeat for D07 through D12.
 5. Verify all twelve labels and tooltip images correspond to distinct dates, reread the images, check for exactly twelve integer entries, and compare magnitudes against the relative bar heights. The axis is only a rough cross-check.
+For a more robust second pass, decode the PNG image data into grayscale pixels. Each character occupies a 5-by-7 grid of 3-by-3 pixel blocks, starting at x=3+18*j (j=0..4) and y=5. Sample centers of the blocks, threshold at 128, and match the resulting 35-bit glyph patterns across dates. In particular, D03's third glyph matches 0, while D12's second glyph matches 3. This resolves visually ambiguous digits without guessing from bar heights.
 6. Serialize the assignment identifier as the string field assignment and each date/value pair under values, as JSON. Do not include chart access URLs or authentication data.
 
 Date code | USD revenue
 D01 | 34044
 D02 | 41022
-D03 | 56856
+D03 | 56056
 D04 | 69792
 D05 | 56421
 D06 | 58561
@@ -20,4 +21,4 @@ D08 | 86796
 D09 | 57247
 D10 | 98430
 D11 | 54174
-D12 | 22950
+D12 | 23950
