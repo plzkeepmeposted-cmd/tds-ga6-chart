@@ -1,24 +1,23 @@
-TDS GA6 Q2 — reproducible extraction
+GA6 Q2 extraction procedure
+Assignment ID: 4d11e9037944cbca89b21d93
 
-1. In an authenticated browser, navigate to the GA6 assignment and locate only Question 2, “The chart without a CSV”. Wait until its status is open.
-2. Follow “Open your chart” from that question. Do not copy its signed URL into public files. Read the displayed assignment ID: 283839f7a5dd55683da28f99.
-3. For date codes D01 through D12, click the corresponding button (exact accessible name). Read the tooltip headed with that date code and USD. Wait until its displayed digit image has loaded and corresponds to that date. The tooltip DOM element is #tooltip and its img has alt text “Exact revenue shown in digits”.
-4. Read each rendered image visually or enlarge it with lossless nearest-neighbor scaling. Transcribe the digits as a whole-dollar integer; do not infer amounts from bar heights. Browser automation can select each button with getByRole('button', {name: code, exact: true}).click() and read the visible tooltip label and displayed image src from #tooltip. Render that image for transcription. Ensure a new image appears for each different date.
-5. Recorded tooltip transcription (USD):
-D01	77686
-D02	42830
-D03	57565
-D04	94156
-D05	69553
-D06	64048
-D07	12730
-D08	31093
-D09	30812
-D10	85998
-D11	93968
-D12	75152
+1. Open the authenticated TDS GA6 assignment and follow the chart link in Q2 while it is open. Confirm the displayed assignment ID matches this report.
+2. Select Week 1 using the chart range selector (#range). Click each bar for D01 through D06 individually.
+3. For each click, confirm the #tooltip text contains the selected date code and USD. Read the exact digits from the displayed #tooltip img raster image (96 x 33 pixels), not from the bar height or axis ticks. Transcribe the integer without commas.
+4. Select Week 2 using #range. Repeat for D07 through D12.
+5. Verify all twelve labels and tooltip images correspond to distinct dates, reread the images, check for exactly twelve integer entries, and compare magnitudes against the relative bar heights. The axis is only a rough cross-check.
+6. Serialize the assignment identifier as the string field assignment and each date/value pair under values, as JSON. Do not include chart access URLs or authentication data.
 
-6. Validate that the tooltip label matched each requested date code, all 12 date codes D01 through D12 are present, each amount is an integer, and the tooltip image data differs across all 12 dates. Compare the magnitude with the plotted chart as a sanity check.
-7. Serialize the exact assignment ID and mapping as JSON with top-level keys assignment and values. Include report.json, README.md, and extract.txt in one commit. Submit the immutable report.json GitHub blob permalink, not a branch URL.
-
-Never publish student email addresses, signed links, credentials, or session tokens.
+Date code | USD revenue
+D01 | 34044
+D02 | 41022
+D03 | 56856
+D04 | 69792
+D05 | 56421
+D06 | 58561
+D07 | 84941
+D08 | 86796
+D09 | 57247
+D10 | 98430
+D11 | 54174
+D12 | 22950

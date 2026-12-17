@@ -1,8 +1,10 @@
-# TDS GA6 — The chart without a CSV
+# GA6 Q2 — The chart without a CSV
 
-This report records exact whole-dollar USD revenues for the twelve date codes D01–D12 in the assigned interactive chart. The assignment identifier is the one displayed on the chart.
+Assignment ID: `4d11e9037944cbca89b21d93`
 
-- `report.json`: assignment ID and complete date-code-to-revenue mapping.
-- `extract.txt`: repeatable browser-agent extraction and validation instructions plus the transcription log.
+This report transcribes the exact USD revenue values displayed in each date's tooltip image on the assigned two-week bar chart. No values were estimated from bar heights.
 
-The chart provides exact digits as a tooltip image upon selecting each date button. Values were transcribed from those images, not estimated from chart geometry. All 12 expected date codes were observed once with distinct tooltip images and integer revenues. No authentication material is included.
+- `report.json`: assignment ID and all 12 date-code values as integers.
+- `extract.txt`: reproducible extraction and validation procedure.
+
+The chart is accessed through the Q2 link on the authenticated assignment page during its open window. No authenticated chart URLs, login details or session data are included here.
